@@ -1,48 +1,24 @@
-# linc/LuaJIT
-Haxe/hxcpp @:native bindings for [LuaJIT](http://luajit.org/).
+# linc_luajit-largs
 
-This is a [linc](http://snowkit.github.io/linc/) library.
+![](https://img.shields.io/github/repo-size/mcagabe19/linc_luajit-legacy) ![](https://badgen.net/github/open-issues/mcagabe19/linc_luajit-legacy) ![](https://badgen.net/badge/license/MIT/green)
 
----
+[hxluajit](https://github.com/MAJigsaw77/hxluajit) but with [linc_luajit](https://github.com/AndreiRudenko/linc_luajit) classes.
 
-This library works with the Haxe cpp target only.
+### Installation
 
----
+You can install it through `Git`:
+```bash
+haxelib git linc_luajit https://github.com/mcagabe19/linc_luajit-legacy
+````
 
-### Example usage
+### Usage Example
 
-See test/Test.hx
+Check out the [Examples Folder](examples/) for examples on how to use this library.
 
-Be sure to read the Lua documentation  
-www.lua.org/manual/5.1/manual.html  
+### Licensing
 
-```haxe
-import llua.Lua;
-import llua.LuaL;
-import llua.State;
+**hxluajit** is made available under the **MIT License**. Check [LICENSE](./LICENSE) for more information.
 
-class Test {
-        
-    static function main() {
+![](https://avatars.githubusercontent.com/u/11773774?s=200&v=4)
 
-        var lua:State = LuaL.newstate();
-        LuaL.openlibs(lua);
-        trace("Lua version: " + Lua.version());
-        trace("LuaJIT version: " + Lua.versionJIT());
-
-        LuaL.dofile(lua, "script.lua");
-
-        Lua.getglobal(lua, "foo");
-
-        Lua.pushinteger(lua, 1);
-        Lua.pushnumber(lua, 2.0);
-        Lua.pushstring(lua, "three");
-
-        Lua.pcall(lua, 3, 0, 1);
-
-        Lua.close(lua);
-        
-    }
-
-}
-```
+**LuaJIT** is made available under the **MIT License**. Check [LuaJIT's Licence](https://github.com/LuaJIT/LuaJIT/blob/v2.1/COPYRIGHT) for more information.
