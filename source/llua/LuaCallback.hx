@@ -16,15 +16,17 @@ class LuaCallback {
 	}
 
 	public function call(args:Array<Dynamic> = null) {
-		if (L == null)
+		if (L == null || ref == LuaL.NOREF)
 			return;
 		Lua.rawgeti(L, Lua.LUA_REGISTRYINDEX, this.ref);
 		if (Lua.isfunction(L, -1)) {
-			if (args == null)
-				args = [];
-			for (arg in args)
-				Convert.toLua(L, arg);
-			var status:Int = Lua.pcall(L, args.length, 0, 0);
+			var argCount:Int = 0;
+			if (args != null) {
+				argCount = args.length;
+				for (arg in args)
+					Convert.toLua(L, arg);
+			}
+			var status:Int = Lua.pcall(L, argCount, 0, 0);
 			if (status != Lua.LUA_OK) {
 				var err:String = Lua.tostring(L, -1);
 				Lua.pop(L, 1);
@@ -48,7 +50,9 @@ class LuaCallback {
 	}
 
 	public function dispose() {
-		if (L != null)
+		if (L != null && ref != LuaL.NOREF) {
 			LuaL.unref(L, Lua.LUA_REGISTRYINDEX, ref);
+			ref = LuaL.NOREF;
+		}
 	}
 }
